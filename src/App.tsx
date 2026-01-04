@@ -1164,7 +1164,7 @@ function App() {
           </button>
         </div>
 
-        <div className="bg-white p-8 border border-gray-300 rounded">
+        <div className="bg-white md:p-8 px-2 py-8 border border-gray-300 rounded">
           {currentDay <= 10 ? (
             <>
               <div className="border-b-2 border-gray-900 pb-4 mb-8">
@@ -1403,12 +1403,6 @@ function App() {
                   <p className="text-center text-gray-500 italic p-8">Content coming soon...</p>
                 )}
               </div>
-
-              <PrayerJournal 
-                currentDay={currentDay}
-                notes={notes}
-                onNotesChange={handleNotesChange}
-              />
             </>
           ) : (
             <>
@@ -1460,6 +1454,14 @@ function App() {
             </>
           )}
         </div>
+
+        {currentDay <= 10 && (
+          <PrayerJournal 
+            currentDay={currentDay}
+            notes={notes}
+            onNotesChange={handleNotesChange}
+          />
+        )}
 
         <div className="sticky top-0 z-10 mt-6 flex justify-between items-center p-3 md:p-6 bg-white rounded-xl shadow-md gap-2">
           <button

@@ -25,13 +25,13 @@ export function PrayerJournal({ currentDay, notes, onNotesChange }: PrayerJourna
   }
 
   return (
-    <div className="mt-8 p-8 bg-gradient-to-b from-[#fdfcfb] to-[#f7f6f3] rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.8)] border border-[#e8e5df] relative notes-section md:mt-4 md:p-3">
+    <div className=" md:p-8 py-8 px-6 bg-gradient-to-b from-[#fdfcfb] to-[#f7f6f3] rounded-xl shadow-[0_4px_16px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,0.8)] border border-[#e8e5df] relative notes-section md:mt-4 md:p-3">
       <div className="flex items-center gap-4 mb-6 pb-4 border-b-2 border-dashed border-[#d4b5a0] md:mb-4 md:pb-3 md:flex-wrap">
         <h4 className="text-lg md:text-2xl text-[#5a4a3a] my-0 font-serif font-semibold flex-1">My Prayer Journal</h4>
         <div className="text-xs md:text-sm text-[#8b7355] italic bg-white py-1 px-3 rounded-xl border border-[#e8d5c4]">Day {currentDay} of 10</div>
       </div>
       
-      <div className="notebook-lines rounded shadow-[inset_0_1px_3px_rgba(0,0,0,0.1)] -mx-3 md:mx-0 min-h-[600px]">
+      <div className="notebook-lines shadow-[inset_0_1px_3px_rgba(0,0,0,0.1)] -mx-3 md:mx-0 min-h-[600px]">
         <textarea
           className={`w-full p-6 pl-4 md:p-6 md:pl-12 border-none bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block ${
             currentNotes.prayer === defaultNotes.prayer ? 'text-red-700 italic' : 'text-gray-700'
