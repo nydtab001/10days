@@ -1128,7 +1128,7 @@ function App() {
 
   return (
     <>
-    <header className="text-center py-12 max-w-4xl mx-auto px-6 bg-gradient-to-br from-amber-900 via-amber-800 to-amber-900 shadow-lg">
+    <header className="text-center py-12 max-w-4xl mx-auto px-6 bg-gradient-to-br min-h-screen from-amber-900 via-amber-800 to-amber-900 shadow-lg">
         <img src="/adventist-logo.png" alt="Adventist Logo" className="mx-auto mb-6 h-56 md:h-64 drop-shadow-lg" />
         <h1 className="text-5xl md:text-6xl font-bold mb-3">
           <span className="text-white text-6xl md:text-7xl">10</span>
