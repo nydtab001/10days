@@ -1164,7 +1164,7 @@ function App() {
           </button>
         </div>
 
-        <div className="bg-white md:p-8 px-2 py-8 border border-gray-300 rounded">
+        <div className="bg-white md:p-8 px-2 py-8 border sm:border-gray-300 border-none rounded">
           {currentDay <= 10 ? (
             <>
               <div className="border-b-2 border-gray-900 pb-4 mb-8">
