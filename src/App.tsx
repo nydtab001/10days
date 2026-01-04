@@ -1127,23 +1127,36 @@ function App() {
   }
 
   return (
-    <div className="flex flex-col gap-6 max-w-4xl mx-auto p-4 min-h-screen">
-      <header className="text-center py-8 px-6 bg-white border-b-[3px] border-gray-900">
-        <div className="text-gray-500 text-sm font-semibold tracking-widest mb-2">10 DAYS OF PRAYER</div>
-        <h1 className="text-4xl my-2 font-bold text-black tracking-wide">UNLEASHED!</h1>
-        <p className="text-sm text-gray-600 my-1">Published by the General Conference Ministerial Association</p>
-        <p className="text-sm text-gray-600 my-1">Daily Readings by Pr. Don MacLafferty</p>
+    <>
+    <header className="text-center py-12 max-w-4xl mx-auto px-6 bg-gradient-to-br from-amber-900 via-amber-800 to-amber-900 shadow-lg">
+        <img src="/adventist-logo.png" alt="Adventist Logo" className="mx-auto mb-6 h-56 md:h-64 drop-shadow-lg" />
+        <h1 className="text-5xl md:text-6xl font-bold mb-3">
+          <span className="text-white text-6xl md:text-7xl">10</span>
+          <span className="text-amber-300 ml-2">DAYS OF</span>
+          <br />
+          <span className="text-amber-300">PRAYER</span>
+        </h1>
+        <h2 className="text-2xl text-white font-bold tracking-wide mb-4">UNLEASHED!</h2>
+        <p className="text-white text-base mb-2">January 7-17, 2026</p>
+        <p className="text-white/90 text-sm italic max-w-2xl mx-auto border-t border-white/20 pt-4 mt-4">
+          "And I will pray the Father, and He will give you another Helper, that He may abide with you forever—the Spirit of truth".
+        </p>
+        <p className="text-amber-300 font-semibold mt-2">JOHN 14:16, 17</p>
+        <p className="text-sm text-white/70 mt-4">Published by the General Conference Ministerial Association</p>
+        <p className="text-sm text-white/70">Daily Readings by Pr. Don MacLafferty</p>
       </header>
+    <div className="flex flex-col gap-6 max-w-4xl mx-auto p-4 min-h-screen bg-gray-50">
 
       <main className="flex flex-col gap-8">
-        <div className="sticky top-0 z-10 flex justify-center gap-2 flex-wrap">
+         
+        <div className="sticky top-0 z-10 flex justify-center gap-2 flex-wrap bg-gray-50 py-3">
           {prayerDays.map((day) => (
             <button
               key={day.day}
-              className={`sm:w-12 sm:h-12 w-8 h-8 rounded-full border-2 border-primary font-semibold cursor-pointer transition-all duration-300 hover:scale-105 ${
+              className={`sm:w-12 sm:h-12 w-8 h-8 rounded-full border-2 border-orange-500 font-semibold cursor-pointer transition-all duration-300 hover:scale-105 ${
                 currentDay === day.day 
-                  ? 'bg-primary text-white shadow-lg' 
-                  : 'bg-white text-primary hover:shadow-[0_4px_12px_rgba(102,126,234,0.3)]'
+                  ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/30' 
+                  : 'bg-white text-orange-600 hover:shadow-[0_4px_12px_rgba(249,115,22,0.3)]'
               }`}
               onClick={() => setCurrentDay(day.day)}
               title={`Day ${day.day}`}
@@ -1152,10 +1165,10 @@ function App() {
             </button>
           ))}
           <button
-            className={`sm:w-12 sm:h-12 w-8 h-8 rounded-full border-2 border-primary font-semibold cursor-pointer transition-all duration-300 hover:scale-105 ${
+            className={`sm:w-12 sm:h-12 w-8 h-8 rounded-full border-2 border-orange-500 font-semibold cursor-pointer transition-all duration-300 hover:scale-105 ${
               currentDay === 11 
-                ? 'bg-primary text-white shadow-lg' 
-                : 'bg-white text-primary hover:shadow-[0_4px_12px_rgba(102,126,234,0.3)]'
+                ? 'bg-orange-500 text-white shadow-lg shadow-orange-500/30' 
+                : 'bg-white text-orange-600 hover:shadow-[0_4px_12px_rgba(249,115,22,0.3)]'
             }`}
             onClick={() => setCurrentDay(11)}
             title="Sabbath Celebration"
@@ -1167,9 +1180,9 @@ function App() {
         <div className="bg-white md:p-8 px-2 py-8 border sm:border-gray-300 border-none rounded">
           {currentDay <= 10 ? (
             <>
-              <div className="border-b-2 border-gray-900 pb-4 mb-8">
-                <h2 className="text-2xl text-black my-0 mb-2 font-bold uppercase">DAY {currentDay} — {currentDayData.title}</h2>
-                <p className="text-base text-gray-700 my-0 italic">{currentDayData.scripture}</p>
+              <div className="border-b-3 border-amber-400 pb-4 mb-8">
+                <h2 className="text-2xl text-amber-900 my-0 mb-2 font-bold uppercase">DAY {currentDay} — {currentDayData.title}</h2>
+                <p className="text-base text-orange-600 my-0 italic font-semibold">{currentDayData.scripture}</p>
               </div>
 
               <div className="text-left leading-relaxed text-gray-800">
@@ -1287,7 +1300,7 @@ function App() {
                     {currentDayData.sections.churchFamily.worshipInPrayer && (
                       <section className="mb-8">
                         <h4 className="text-base font-bold text-black my-0 mb-3">{currentDayData.sections.churchFamily.worshipInPrayer.title}</h4>
-                        <p className="text-[0.95rem] leading-relaxed text-gray-900 my-0 font-medium bg-gray-50 p-4 border-l-[3px] border-primary my-4">{currentDayData.sections.churchFamily.worshipInPrayer.leaderInstructions}</p>
+                        <p className="text-[0.95rem] leading-relaxed text-gray-900 my-0 font-medium bg-orange-50 p-4 border-l-[3px] border-orange-500 my-4">{currentDayData.sections.churchFamily.worshipInPrayer.leaderInstructions}</p>
                         
                         <div className="mt-4">
                           <p className="text-[0.95rem] leading-relaxed text-gray-900 my-0">{currentDayData.sections.churchFamily.worshipInPrayer.praise.intro}</p>
@@ -1341,14 +1354,14 @@ function App() {
                         {currentDayData.sections.churchFamily.worshipInPrayer.testify && (
                           <div className="mt-6 pt-4">
                             <h4 className="text-base font-bold text-black my-0 mb-3">{currentDayData.sections.churchFamily.worshipInPrayer.testify.title}</h4>
-                            <p className="text-[0.95rem] leading-relaxed text-gray-900 my-0 font-medium bg-gray-50 p-4 border-l-[3px] border-primary my-4">{currentDayData.sections.churchFamily.worshipInPrayer.testify.content}</p>
+                            <p className="text-[0.95rem] leading-relaxed text-gray-900 my-0 font-medium bg-orange-50 p-4 border-l-[3px] border-orange-500 my-4">{currentDayData.sections.churchFamily.worshipInPrayer.testify.content}</p>
                           </div>
                         )}
 
                         {currentDayData.sections.churchFamily.worshipInPrayer.connectActivity && (
                           <div className="mt-6 pt-4">
                             <h4 className="text-base font-bold text-black my-0 mb-3">{currentDayData.sections.churchFamily.worshipInPrayer.connectActivity.title}</h4>
-                            <p className="text-[0.95rem] leading-relaxed text-gray-900 my-0 font-medium bg-gray-50 p-4 border-l-[3px] border-primary my-4">{currentDayData.sections.churchFamily.worshipInPrayer.connectActivity.content}</p>
+                            <p className="text-[0.95rem] leading-relaxed text-gray-900 my-0 font-medium bg-orange-50 p-4 border-l-[3px] border-orange-500 my-4">{currentDayData.sections.churchFamily.worshipInPrayer.connectActivity.content}</p>
                           </div>
                         )}
 
@@ -1375,7 +1388,7 @@ function App() {
                           <div className="mt-6 pt-4">
                             <h4 className="text-base font-bold text-black my-0 mb-3">Prayer Focus</h4>
                             {currentDayData.sections.churchFamily.worshipInPrayer.prayerFocus.paragraphs.map((para, index) => (
-                              <p key={index} className={index === 0 ? "text-[0.95rem] leading-relaxed text-gray-900 my-0 font-medium bg-gray-50 p-4 border-l-[3px] border-primary my-4" : "text-[0.95rem] leading-relaxed text-gray-900 my-0"}>{para}</p>
+                              <p key={index} className={index === 0 ? "text-[0.95rem] leading-relaxed text-gray-900 my-0 font-medium bg-orange-50 p-4 border-l-[3px] border-orange-500 my-4" : "text-[0.95rem] leading-relaxed text-gray-900 my-0"}>{para}</p>
                             ))}
                           </div>
                         )}
@@ -1383,7 +1396,7 @@ function App() {
                         {currentDayData.sections.churchFamily.worshipInPrayer.appeal && (
                           <div className="mt-6 pt-4">
                             <h4 className="text-base font-bold text-black my-0 mb-3">Appeal</h4>
-                            <p className="text-[0.95rem] leading-relaxed text-gray-900 my-0 font-medium bg-gray-50 p-4 border-l-[3px] border-primary my-4">{currentDayData.sections.churchFamily.worshipInPrayer.appeal}</p>
+                            <p className="text-[0.95rem] leading-relaxed text-gray-900 my-0 font-medium bg-orange-50 p-4 border-l-[3px] border-orange-500 my-4">{currentDayData.sections.churchFamily.worshipInPrayer.appeal}</p>
                           </div>
                         )}
                       </section>
@@ -1395,7 +1408,7 @@ function App() {
                 {currentDayData.sections.challenge24Hour && (
                   <section className="mb-8 mt-12 pt-8 border-t border-gray-300">
                     <h4 className="text-base font-bold text-black my-0 mb-3">{currentDayData.sections.challenge24Hour.title}</h4>
-                    <p className="text-[0.95rem] leading-relaxed text-gray-900 my-0 font-medium bg-gray-50 p-4 border-l-[3px] border-primary my-4">{currentDayData.sections.challenge24Hour.content}</p>
+                    <p className="text-[0.95rem] leading-relaxed text-gray-900 my-0 font-medium bg-orange-50 p-4 border-l-[3px] border-orange-500 my-4">{currentDayData.sections.challenge24Hour.content}</p>
                   </section>
                 )}
 
@@ -1406,8 +1419,8 @@ function App() {
             </>
           ) : (
             <>
-              <div className="border-b-2 border-gray-900 pb-4 mb-8">
-                <h2 className="text-2xl text-black my-0 mb-2 font-bold">{sabbathCelebration.title}</h2>
+              <div className="border-b-3 border-amber-400 pb-4 mb-8">
+                <h2 className="text-2xl text-amber-900 my-0 mb-2 font-bold">{sabbathCelebration.title}</h2>
               </div>
 
               <div className="text-left leading-relaxed text-gray-800">
@@ -1467,23 +1480,24 @@ function App() {
           <button
             onClick={() => setCurrentDay(Math.max(1, currentDay - 1))}
             disabled={currentDay === 1}
-            className="py-2 px-3 md:py-3 md:px-6 rounded-full border-2 border-primary bg-transparent text-primary text-sm md:text-base font-semibold cursor-pointer transition-all duration-300 hover:bg-primary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
+            className="py-2 px-3 md:py-3 md:px-6 rounded-full border-2 border-orange-500 bg-transparent text-orange-600 text-sm md:text-base font-semibold cursor-pointer transition-all duration-300 hover:bg-orange-500 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
           >
             ← Previous
           </button>
-          <span className="font-semibold text-gray-700 text-sm md:text-lg whitespace-nowrap">
+          <span className="font-semibold text-amber-900 text-sm md:text-lg whitespace-nowrap">
             {currentDay <= 10 ? `Day ${currentDay} of 10` : 'Sabbath Celebration'}
           </span>
           <button
             onClick={() => setCurrentDay(Math.min(11, currentDay + 1))}
             disabled={currentDay === 11}
-            className="py-2 px-3 md:py-3 md:px-6 rounded-full border-2 border-primary bg-transparent text-primary text-sm md:text-base font-semibold cursor-pointer transition-all duration-300 hover:bg-primary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
+            className="py-2 px-3 md:py-3 md:px-6 rounded-full border-2 border-orange-500 bg-transparent text-orange-600 text-sm md:text-base font-semibold cursor-pointer transition-all duration-300 hover:bg-orange-500 hover:text-white disabled:opacity-40 disabled:cursor-not-allowed"
           >
             Next →
           </button>
         </div>
       </main>
     </div>
+    </>
   )
 }
 
