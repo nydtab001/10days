@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Custom components that can't be easily done with Tailwind */
+.notebook-lines {
+  background: #fff;
+  background-image: 
+    repeating-linear-gradient(
+      transparent,
+      transparent calc(1.53125rem - 2px),
+      #cbd5e0 calc(1.53125rem - 2px),
+      #cbd5e0 calc(1.53125rem - 1px),
+      transparent calc(1.53125rem - 1px),
+      transparent 1.53125rem
+    );
+  background-size: 100% 1.53125rem;
+  background-position: 0 0;
+}
+
+@media (min-width: 768px) {
+  .notebook-lines {
+    background-image: 
+      linear-gradient(to right, #ffd6d6 0px, transparent 2px),
+      repeating-linear-gradient(
+        transparent,
+        transparent calc(1.75rem - 2px),
+        #cbd5e0 calc(1.75rem - 2px),
+        #cbd5e0 calc(1.75rem - 1px),
+        transparent calc(1.75rem - 1px),
+        transparent 1.75rem
+      );
+    background-size: 100% 1.75rem;
+    background-position: 2.5rem 0;
+  }
+}
+
+.day-button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.nav-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Custom theme colors */
+@theme {
+  --color-primary: #667eea;
+  --color-secondary: #764ba2;
+}
+
