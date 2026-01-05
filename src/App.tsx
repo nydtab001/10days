@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
 import { PrayerJournal } from './components/PrayerJournal'
+import { Footer } from './components/Footer'
+import { ScrollToTop } from './components/ScrollToTop'
 
 interface PrayerDay {
   day: number
@@ -1497,6 +1499,8 @@ function App() {
         </div>
       </main>
     </div>
+    <ScrollToTop />
+    <Footer />
     </>
   )
 }
