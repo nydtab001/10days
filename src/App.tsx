@@ -1128,22 +1128,22 @@ function App() {
 
   return (
     <>
-    <header className="text-center py-12 max-w-4xl mx-auto px-6 bg-gradient-to-br min-h-screen from-amber-900 via-amber-800 to-amber-900 shadow-lg">
-        <img src="/adventist-logo.png" alt="Adventist Logo" className="mx-auto mb-6 h-56 md:h-64 drop-shadow-lg" />
-        <h1 className="text-5xl md:text-6xl font-bold mb-3">
-          <span className="text-white text-6xl md:text-7xl">10</span>
+    <header className="text-center py-8 md:py-6 max-w-4xl mx-auto px-6 bg-gradient-to-br h-[calc(100vh-110px)] md:h-[calc(100vh-100px)] from-amber-900 via-amber-800 to-amber-900 shadow-lg flex flex-col justify-center">
+        <img src="/adventist-logo.png" alt="Adventist Logo" className="mx-auto mb-4 h-12 md:h-56 h-48 drop-shadow-lg" />
+        <h1 className="text-4xl md:text-5xl font-bold mb-2">
+          <span className="text-white text-5xl md:text-6xl">10</span>
           <span className="text-amber-300 ml-2">DAYS OF</span>
           <br />
           <span className="text-amber-300">PRAYER</span>
         </h1>
-        <h2 className="text-2xl text-white font-bold tracking-wide mb-4">UNLEASHED!</h2>
-        <p className="text-white text-base mb-2">January 7-17, 2026</p>
-        <p className="text-white/90 text-sm italic max-w-2xl mx-auto border-t border-white/20 pt-4 mt-4">
+        <h2 className="text-xl md:text-2xl text-white font-bold tracking-wide mb-3">UNLEASHED!</h2>
+        <p className="text-white text-sm md:text-base mb-2">January 7-17, 2026</p>
+        <p className="text-white/90 text-xs md:text-sm italic max-w-2xl mx-auto border-t border-white/20 pt-3 mt-3">
           "And I will pray the Father, and He will give you another Helper, that He may abide with you forever—the Spirit of truth".
         </p>
-        <p className="text-amber-300 font-semibold mt-2">JOHN 14:16, 17</p>
-        <p className="text-sm text-white/70 mt-4">Published by the General Conference Ministerial Association</p>
-        <p className="text-sm text-white/70">Daily Readings by Pr. Don MacLafferty</p>
+        <p className="text-amber-300 font-semibold mt-2 text-sm">JOHN 14:16, 17</p>
+        <p className="text-xs md:text-sm text-white/70 mt-3">Published by the General Conference Ministerial Association</p>
+        <p className="text-xs md:text-sm text-white/70">Daily Readings by Pr. Don MacLafferty</p>
       </header>
     <div className="flex flex-col gap-6 max-w-4xl mx-auto p-4 min-h-screen bg-gray-50">
 
