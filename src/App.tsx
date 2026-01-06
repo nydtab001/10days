@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { PrayerJournal } from './components/PrayerJournal'
 import { Footer } from './components/Footer'
 import { ScrollToTop } from './components/ScrollToTop'
@@ -1503,6 +1504,7 @@ function App() {
     </div>
     <ScrollToTop />
     <Footer />
+    <Analytics />
     </>
   )
 }
