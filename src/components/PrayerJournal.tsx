@@ -33,8 +33,8 @@ export function PrayerJournal({ currentDay, notes, onNotesChange }: PrayerJourna
             className="w-full p-6 pt-2 pl-4 md:p-6 md:pt-2 md:pl-12 bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block border-none md:border-none text-gray-700"
             value={currentNotes.prayer}
             onChange={(e) => onNotesChange(currentDay, 'prayer', e.target.value)}
-            rows={6}
-            placeholder=""
+            rows={10}
+            placeholder="Write your prayer here..."
           />
         </div>
         
@@ -44,8 +44,8 @@ export function PrayerJournal({ currentDay, notes, onNotesChange }: PrayerJourna
             className="w-full p-6 pt-0 pl-4 md:p-6 md:pt-2 md:pl-12 bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block border-none md:border-none text-gray-700"
             value={currentNotes.reflections}
             onChange={(e) => onNotesChange(currentDay, 'reflections', e.target.value)}
-            rows={7}
-            placeholder=""
+            rows={12}
+            placeholder="Share your thoughts and reflections..."
           />
         </div>
         
@@ -55,8 +55,8 @@ export function PrayerJournal({ currentDay, notes, onNotesChange }: PrayerJourna
             className="w-full p-6 pt-0 pl-4 md:p-6 md:pt-2 md:pl-12 bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block border-none md:border-none text-gray-700"
             value={currentNotes.requests}
             onChange={(e) => onNotesChange(currentDay, 'requests', e.target.value)}
-            rows={7}
-            placeholder=""
+            rows={9}
+            placeholder="List your prayer requests..."
           />
         </div>
         
@@ -66,8 +66,8 @@ export function PrayerJournal({ currentDay, notes, onNotesChange }: PrayerJourna
             className="w-full p-6 pt-2 pl-4 md:p-6 md:pt-2 md:pl-12 border-none bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block text-gray-700"
             value={currentNotes.answers}
             onChange={(e) => onNotesChange(currentDay, 'answers', e.target.value)}
-            rows={6}
-            placeholder=""
+            rows={9}
+            placeholder="Record answered prayers..."
           />
         </div>
       </div>
