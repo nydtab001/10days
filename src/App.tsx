@@ -101,7 +101,9 @@ function App() {
 
   // Save notes to localStorage whenever they change
   useEffect(() => {
-    localStorage.setItem('prayerNotes', JSON.stringify(notes))
+    if (Object.keys(notes).length > 0) {
+      localStorage.setItem('prayerNotes', JSON.stringify(notes))
+    }
   }, [notes])
 
   const handleNotesChange = (day: number, section: keyof JournalSections, value: string) => {

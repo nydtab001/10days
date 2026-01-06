@@ -33,7 +33,7 @@ export function PrayerJournal({ currentDay, notes, onNotesChange }: PrayerJourna
       
       <div className="notebook-lines shadow-[inset_0_1px_3px_rgba(0,0,0,0.1)] -mx-3 md:mx-0 min-h-[600px]">
         <textarea
-          className={`w-full p-6 pl-4 md:p-6 md:pl-12 border-none bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block ${
+          className={`w-full p-6 pl-4 md:p-6 md:pl-12 bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block border-b-2 border-[#cbd5e0] border-none mt-[0em] md:mt-0 ${
             currentNotes.prayer === defaultNotes.prayer ? 'text-red-700 italic' : 'text-gray-700'
           }`}
           value={currentNotes.prayer}
@@ -42,7 +42,7 @@ export function PrayerJournal({ currentDay, notes, onNotesChange }: PrayerJourna
         />
         
         <textarea
-          className={`w-full p-6 pl-4 md:p-6 md:pl-12 border-none bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block ${
+          className={`w-full p-6 pl-4 md:p-6 md:pl-12 bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block border-b-2 border-[#cbd5e0] border-none mt-[1.75em] md:mt-[2.5em] ${
             currentNotes.reflections === defaultNotes.reflections ? 'text-red-700 italic' : 'text-gray-700'
           }`}
           value={currentNotes.reflections}
@@ -51,7 +51,7 @@ export function PrayerJournal({ currentDay, notes, onNotesChange }: PrayerJourna
         />
         
         <textarea
-          className={`w-full p-6 pl-4 md:p-6 md:pl-12 border-none bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block ${
+          className={`w-full p-6 pl-4 md:p-6 md:pl-12 bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block border-b-2 border-[#cbd5e0] md:border-none mt-[1.75em] md:mt-[2em] ${
             currentNotes.requests === defaultNotes.requests ? 'text-red-700 italic' : 'text-gray-700'
           }`}
           value={currentNotes.requests}
@@ -60,7 +60,7 @@ export function PrayerJournal({ currentDay, notes, onNotesChange }: PrayerJourna
         />
         
         <textarea
-          className={`w-full p-6 pl-4 md:p-6 md:pl-12 border-none bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block ${
+          className={`w-full p-6 pl-4 md:p-6 md:pl-12 border-none bg-transparent font-serif text-sm md:text-base leading-[1.75em] resize-none transition-all duration-300 box-border focus:outline-none focus:ring-0 block mt-[1.75em] md:mt-[2.3em] ${
             currentNotes.answers === defaultNotes.answers ? 'text-red-700 italic' : 'text-gray-700'
           }`}
           value={currentNotes.answers}
