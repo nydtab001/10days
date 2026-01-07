@@ -21,12 +21,12 @@ export function Footer() {
             App adapted for Beacon of Hope SDA Church Zimbabwe
           </p>
           <a 
-            href="https://beaconofhope.org.zw" 
+            href="https://beaconofhopesdazw.org" 
             target="_blank" 
             rel="noopener noreferrer"
             className="text-amber-300 hover:text-amber-200 text-xs transition-colors underline mt-1 inline-block"
           >
-            www.beaconofhope.org.zw
+            www.beaconofhopesdazw.org
           </a>
         </div>
         
