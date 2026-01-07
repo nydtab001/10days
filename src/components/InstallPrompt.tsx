@@ -70,12 +70,12 @@ export function InstallPrompt() {
   if (!showPrompt || !deferredPrompt) return null
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg transform transition-all duration-300 ease-in-out">
+    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 bg-blue-700 text-white shadow-lg transform transition-all duration-300 ease-in-out">
       <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
         <div className="flex-1">
           <h3 className="font-semibold text-lg mb-1">Add to Home Screen</h3>
           <p className="text-sm text-purple-100">
-            Install this app for a better experience and quick access to your prayer journey.
+            Install this app for a better experience.
           </p>
         </div>
         <div className="flex gap-2">
