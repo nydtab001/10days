@@ -17,6 +17,18 @@ export function Footer() {
           <p className="text-white/60 text-xs mt-4">
             © {new Date().getFullYear()} Seventh-day Adventist Church. All rights reserved.
           </p>
+          
+          <div className="mt-4">
+            <a 
+              href="https://tendaysofprayer.org" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-amber-300 hover:text-amber-200 text-sm font-semibold transition-colors"
+            >
+              www.tendaysofprayer.org
+            </a>
+          </div>
+          
           <p className="text-amber-300 text-xs mt-3 font-semibold">
             App adapted for Beacon of Hope SDA Church Zimbabwe
           </p>
@@ -24,20 +36,9 @@ export function Footer() {
             href="https://beaconofhopesdazw.org" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="text-amber-300 hover:text-amber-200 text-xs transition-colors underline mt-1 inline-block"
+            className="text-amber-300 hover:text-amber-200 text-sm transition-colors underline mt-1 inline-block"
           >
             www.beaconofhopesdazw.org
-          </a>
-        </div>
-        
-        <div className="mt-4">
-          <a 
-            href="https://tendaysofprayer.org" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="text-amber-300 hover:text-amber-200 text-sm font-semibold transition-colors"
-          >
-            www.tendaysofprayer.org
           </a>
         </div>
       </div>
