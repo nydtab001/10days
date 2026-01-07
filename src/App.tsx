@@ -3,6 +3,7 @@ import { Analytics } from '@vercel/analytics/react'
 import { PrayerJournal } from './components/PrayerJournal'
 import { Footer } from './components/Footer'
 import { ScrollToTop } from './components/ScrollToTop'
+import { InstallPrompt } from './components/InstallPrompt'
 
 interface PrayerDay {
   day: number
@@ -1502,6 +1503,7 @@ function App() {
         </div>
       </main>
     </div>
+    <InstallPrompt />
     <ScrollToTop />
     <Footer />
     <Analytics />
