@@ -14,7 +14,8 @@ export default defineConfig({
         short_name: '10 Days Prayer',
         description: 'All Things New: Hope Starts Here. Adult guide and kids path, January 6-16, 2027.',
         theme_color: '#4b3764',
-        background_color: '#2f2340',
+        // Same purple as the maskable icons, so Android's opening screen shows only the white logo.
+        background_color: '#4b3764',
         display: 'standalone',
         id: '/',
         lang: 'en',
