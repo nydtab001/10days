@@ -44,7 +44,7 @@ export function InstallPrompt() {
   if (!showPrompt || !deferredPrompt) return null
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-purple text-white shadow-lg">
+    <div className="install-bar fixed bottom-0 left-0 right-0 z-50 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] bg-purple text-white shadow-lg">
       <div className="max-w-3xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="flex-1">
           <h3 className="font-semibold text-lg mb-1">Keep this guide with you</h3>
@@ -61,7 +61,7 @@ export function InstallPrompt() {
           </button>
           <button
             onClick={handleInstallClick}
-            className="min-h-11 px-5 py-2 bg-gold text-purple-deep rounded-full font-bold"
+            className="install-btn min-h-11 px-5 py-2 bg-gold text-purple-deep rounded-full font-bold"
           >
             Install
           </button>

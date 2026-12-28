@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
 const COLORS = [
-  { id: 'ink', value: '#2f2340', label: 'Purple' },
-  { id: 'ember', value: '#f05a25', label: 'Orange' },
+  { id: 'ink', value: '#1c1410', label: 'Brown' },
+  { id: 'orange', value: '#f26923', label: 'Orange' },
   { id: 'gold', value: '#f9a31a', label: 'Gold' },
-  { id: 'magenta', value: '#c95779', label: 'Pink' },
+  { id: 'red', value: '#c2410c', label: 'Red' },
   { id: 'green', value: '#2f7d4a', label: 'Green' },
   { id: 'blue', value: '#2b5f9e', label: 'Blue' },
 ]
@@ -133,7 +133,7 @@ export function DrawPad({
 
   return (
     <div>
-      <p className="text-purple-deep leading-7 mb-3">{prompt}</p>
+      <p className="kids-body leading-7 mb-3">{prompt}</p>
       <div className="flex flex-wrap items-center gap-2 mb-3">
         {COLORS.map((swatch) => (
           <button
@@ -142,35 +142,35 @@ export function DrawPad({
             aria-label={swatch.label}
             aria-pressed={color === swatch.value}
             onClick={() => setColor(swatch.value)}
-            className={`h-11 w-11 rounded-full border-2 ${color === swatch.value ? 'border-purple' : 'border-white'}`}
+            className={`h-11 w-11 rounded-full border-2 ${color === swatch.value ? 'border-[#1c1410]' : 'border-white'}`}
             style={{ backgroundColor: swatch.value }}
           />
         ))}
         <button
           type="button"
           onClick={undo}
-          className="min-h-11 rounded-full border border-purple/20 px-4 text-sm font-semibold text-purple"
+          className="min-h-11 rounded-full border border-[#f26923]/40 px-4 text-sm font-semibold text-[#1c1410]"
         >
           Undo
         </button>
         <button
           type="button"
           onClick={clear}
-          className="min-h-11 rounded-full border border-purple/20 px-4 text-sm font-semibold text-purple"
+          className="min-h-11 rounded-full border border-[#f26923]/40 px-4 text-sm font-semibold text-[#1c1410]"
         >
           Clear
         </button>
       </div>
       <canvas
         ref={canvasRef}
-        className="draw-pad w-full rounded-sm border-2 border-dashed border-purple/25 bg-paper"
+        className="draw-pad w-full rounded-sm border-2 border-dashed border-[#f26923]/40 bg-[#fffdf9]"
         onPointerDown={startDraw}
         onPointerMove={moveDraw}
         onPointerUp={endDraw}
         onPointerCancel={endDraw}
         aria-label={prompt}
       />
-      <p className="mt-2 text-sm text-purple/60 italic">Your drawing saves on this device.</p>
+      <p className="mt-2 text-sm text-[#1c1410]/60 italic">Your drawing saves on this device.</p>
     </div>
   )
 }

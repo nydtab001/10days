@@ -13,6 +13,12 @@ const SECTIONS = [
 
 type SectionId = (typeof SECTIONS)[number]['id']
 
+const SECTION_PILL: Record<SectionId, (day: KidsDayData) => string> = {
+  lesson: (day) => `Day ${day.day} — ${day.title}`,
+  activity: () => 'Activity',
+  adventure: () => 'My Devotional Adventure',
+}
+
 export function KidsDay({
   day,
   adventure,
@@ -30,11 +36,12 @@ export function KidsDay({
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.9fr)] lg:items-start">
-      <article className="bg-paper text-purple rounded-sm shadow-[0_12px_40px_rgba(0,0,0,0.28)] overflow-hidden">
-        <div className="h-2 bg-gradient-to-r from-gold via-ember to-magenta" />
+      <article className="kids-card overflow-hidden">
         <div className="px-4 py-6 sm:px-6 sm:py-8 md:px-10">
-          <p className="kicker mb-2">Day {day.day} of 10 · {day.title}</p>
-          <h2 className="font-campaign text-[clamp(1.6rem,4vw,2rem)] text-purple mb-4">{day.lessonTitle}</h2>
+          <p className="kids-pill mb-4">{SECTION_PILL[section](day)}</p>
+          {section === 'lesson' && (
+            <h2 className="kids-title font-campaign text-[clamp(1.6rem,4vw,2.2rem)] mb-4">{day.lessonTitle}</h2>
+          )}
 
           <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Kids day sections">
             {SECTIONS.map((item) => (
@@ -45,7 +52,7 @@ export function KidsDay({
                 aria-selected={section === item.id}
                 onClick={() => setSection(item.id)}
                 className={`min-h-11 rounded-full px-4 text-sm font-semibold ${
-                  section === item.id ? 'bg-purple text-white' : 'bg-mist text-purple'
+                  section === item.id ? 'bg-[#f26923] text-white' : 'bg-[#efe4d8] text-[#1c1410]'
                 }`}
               >
                 {item.label}
@@ -55,57 +62,70 @@ export function KidsDay({
 
           {section === 'lesson' && (
             <>
-              <blockquote className="scripture-panel rounded-sm px-4 py-5 sm:px-5 sm:py-6 mb-8">
-                <p className="font-campaign text-base sm:text-lg md:text-xl leading-7 sm:leading-8">{day.scripture}</p>
+              <blockquote className="mb-8 border-l-4 border-[#f26923] bg-[#efe4d8] px-4 py-4">
+                <p className="text-[1.05rem] leading-8 text-[#1c1410]">{day.scripture}</p>
               </blockquote>
               <div className="reading-measure">
                 {day.story.map((para) => (
-                  <p key={para} className="text-[1.05rem] leading-8 mb-4 text-purple-deep">{para}</p>
+                  <p key={para} className="kids-body text-[1.05rem] leading-8 mb-4">{para}</p>
                 ))}
               </div>
-              <section className="mt-6 bg-mist px-4 py-4 border-l-4 border-gold">
-                <h3 className="text-lg font-bold mb-2">Let’s think</h3>
-                <p className="text-purple-deep leading-7">{day.think}</p>
+              <section className="kids-reflect mt-6">
+                <img src="/kids/icons/think.png" alt="" className="kids-icon" />
+                <div>
+                  <h3 className="kids-title text-lg font-bold mb-1">Let’s think:</h3>
+                  <p className="kids-body leading-7">{day.think}</p>
+                </div>
               </section>
-              <section className="mt-6">
-                <h3 className="text-lg font-bold mb-2">Remember</h3>
-                <p className="font-campaign text-xl text-purple">{day.remember}</p>
+              <section className="kids-reflect mt-6">
+                <img src="/kids/icons/remember.png" alt="" className="kids-icon" />
+                <div>
+                  <h3 className="kids-title text-lg font-bold mb-1">Remember:</h3>
+                  <p className="kids-body leading-7">{day.remember}</p>
+                </div>
               </section>
-              <section className="mt-6">
-                <h3 className="text-lg font-bold mb-2">Let’s pray</h3>
-                <p className="text-purple-deep leading-7 italic">{day.pray}</p>
+              <section className="kids-reflect mt-6">
+                <img src="/kids/icons/pray.png" alt="" className="kids-icon" />
+                <div>
+                  <h3 className="kids-title text-lg font-bold mb-1">Let’s pray:</h3>
+                  <p className="kids-body leading-7">{day.pray}</p>
+                </div>
               </section>
             </>
           )}
 
           {section === 'activity' && (
             <>
-              <p className="text-purple-deep leading-7 mb-4">
+              <p className="kids-body leading-7 mb-4">
                 This page is for children who cannot read yet. A grown-up can help with circling, coloring, and the maze.
               </p>
               <img
                 src={day.activityImage}
                 alt={`Day ${day.day} activity: ${day.lessonTitle}`}
-                className="w-full h-auto rounded-sm border border-purple/10 mb-6"
+                className="w-full h-auto rounded-sm border border-[#f26923]/20 mb-6"
               />
-              <ul className="mb-6 space-y-2 text-purple-deep">
+              <ul className="mb-6 space-y-2 kids-body">
                 {day.activityPrompts.map((prompt) => (
                   <li key={prompt}>{prompt}</li>
                 ))}
               </ul>
-              <h3 className="font-campaign text-2xl mb-3">Draw here</h3>
+              <h3 className="kids-title font-campaign text-2xl mb-3">Draw here</h3>
               <DrawPad storageKey={`kidsDrawing2027-day-${day.day}`} prompt={day.drawPrompt} />
             </>
           )}
 
           {section === 'adventure' && (
             <>
-              <p className="text-purple-deep leading-7 mb-6">
+              <p className="kids-body leading-7 mb-6">
                 My Devotional Adventure is for children who can read. Work through each part, then write in the journal.
               </p>
               <KidsAdventure day={day} state={adventure} onChange={onAdventureChange} />
             </>
           )}
+        </div>
+        <div className="kids-page-footer">
+          <span>10 Days of Prayer</span>
+          <span>DAY {day.day}</span>
         </div>
       </article>
 
