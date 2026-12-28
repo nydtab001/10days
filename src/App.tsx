@@ -66,6 +66,16 @@ function savedPage(key: string) {
   return Number.isFinite(page) ? page : null
 }
 
+/** Puts the start of the reading just under the pinned bars. */
+function scrollToReading(behavior: ScrollBehavior = 'auto') {
+  const nav = document.getElementById('guide-nav')
+  const reading = nav?.nextElementSibling
+  if (!nav || !reading) return
+  // Measure the reading, not the nav: a pinned nav always counts as in view, so scrolling to it does nothing.
+  const pinnedHeight = parseFloat(getComputedStyle(nav).top) + nav.offsetHeight
+  window.scrollTo({ top: reading.getBoundingClientRect().top + window.scrollY - pinnedHeight, behavior })
+}
+
 function initialAdultPage() {
   if (isBeforeEventStart()) return INTRO_PAGE
   const todayPage = adultPageForDate()
@@ -139,16 +149,12 @@ function App() {
     const isOpening = lastView.current === null
     lastView.current = view
     if (isOpening) {
-      if (!firstVisit && activePage !== INTRO_PAGE) {
-        document.getElementById('guide-nav')?.scrollIntoView({ block: 'start' })
-      }
+      if (!firstVisit && activePage !== INTRO_PAGE) scrollToReading()
       return
     }
-    if (activePage === INTRO_PAGE) {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-      return
-    }
-    document.getElementById('guide-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    // Jump rather than glide: the text has already changed, so there is nothing to scroll past.
+    if (activePage === INTRO_PAGE) window.scrollTo({ top: 0 })
+    else scrollToReading()
   }, [activePage, track, firstVisit])
 
   useEffect(() => {
@@ -414,14 +420,14 @@ function App() {
                     setKidsPage(kidsContinuePage === INTRO_PAGE ? 1 : kidsContinuePage)
                     return
                   }
-                  document.getElementById('guide-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  scrollToReading('smooth')
                   return
                 }
                 if (currentPage === INTRO_PAGE) {
                   setCurrentPage(continuePage === INTRO_PAGE ? 1 : continuePage)
                   return
                 }
-                document.getElementById('guide-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                scrollToReading('smooth')
               }}
               className={`min-h-11 rounded-full px-6 py-3 text-sm font-bold uppercase tracking-[0.12em] text-white ${
                 track === 'kids' ? 'bg-[#f26923]' : 'bg-gradient-to-r from-ember to-gold'
@@ -723,7 +729,7 @@ function App() {
             </article>
 
             {isDailyGuide && (
-              <div className="lg:sticky lg:top-[calc(var(--nav-offset)+0.75rem)] lg:max-h-[calc(100svh-var(--nav-offset)-1.5rem)] lg:overflow-y-auto">
+              <div key={currentPage} className="lg:sticky lg:top-[calc(var(--nav-offset)+0.75rem)] lg:max-h-[calc(100svh-var(--nav-offset)-1.5rem)] lg:overflow-y-auto">
           <PrayerJournal 
                   currentDay={currentPage}
             notes={notes}
