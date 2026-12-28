@@ -1,5 +1,8 @@
+import { requestInstall, useInstall } from '../install'
+
 export function Footer({ track }: { track: 'adult' | 'kids' }) {
   const kids = track === 'kids'
+  const { installed } = useInstall()
 
   return (
     <footer className={`kids-footer text-white py-10 px-4 sm:px-6 mt-8 pb-[max(2.5rem,env(safe-area-inset-bottom))] ${kids ? 'bg-[#1a100c]' : 'bg-ink'}`}>
@@ -20,6 +23,16 @@ export function Footer({ track }: { track: 'adult' | 'kids' }) {
             <p className="text-gold italic mb-1">All Things New: Hope Starts Here</p>
             <p className="text-white/80 text-sm mb-6">January 6-16, 2027</p>
           </>
+        )}
+
+        {!installed && (
+          <button
+            type="button"
+            onClick={requestInstall}
+            className={`mb-6 min-h-11 rounded-full border-2 px-6 py-2 text-sm font-bold text-white ${kids ? 'border-[#f26923]' : 'border-gold'}`}
+          >
+            Install app
+          </button>
         )}
 
         <div className="border-t border-white/15 pt-5">
