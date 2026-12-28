@@ -10,11 +10,11 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['vite.svg'],
       manifest: {
-        name: '10 Days of Prayer - Unleashed',
+        name: '10 Days of Prayer 2027 - All Things New',
         short_name: '10 Days Prayer',
-        description: 'A 10-day prayer journey for spiritual growth and reflection',
-        theme_color: '#667eea',
-        background_color: '#ffffff',
+        description: 'All Things New: Hope Starts Here. Adult guide and kids path, January 6-16, 2027.',
+        theme_color: '#4b3764',
+        background_color: '#2f2340',
         display: 'standalone',
         orientation: 'portrait',
         scope: '/',
@@ -29,7 +29,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,ttf,woff,woff2}'],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

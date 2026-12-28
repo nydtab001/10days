@@ -1,42 +1,46 @@
-export function Footer() {
+export function Footer({ track }: { track?: 'adult' | 'kids' | null }) {
   return (
-    <footer className="bg-gradient-to-br from-amber-900 via-amber-800 to-amber-900 text-white py-8 px-6 mt-12">
-      <div className="max-w-4xl mx-auto text-center">
-        <div className="mb-4">
-          <h3 className="text-amber-300 font-bold text-lg mb-2">10 Days of Prayer</h3>
-          <p className="text-white/90 text-sm">January 7-17, 2026</p>
-        </div>
-        
-        <div className="border-t border-white/20 pt-4 mt-4">
+    <footer className="bg-ink text-white py-10 px-4 sm:px-6 mt-8 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+      <div className="max-w-3xl mx-auto text-center">
+        <img src="/brand/logo-campaign.svg" alt="10 Days of Prayer, January 6-16, 2027" className="mx-auto mb-4 h-9 sm:h-10 w-auto max-w-full" />
+        <p className="text-gold italic mb-1">All Things New: Hope Starts Here</p>
+        <p className="text-white/80 text-sm mb-6">January 6-16, 2027</p>
+
+        <div className="border-t border-white/15 pt-5">
           <p className="text-white/70 text-xs mb-2">
             Content published by the General Conference Ministerial Association
           </p>
           <p className="text-white/70 text-xs mb-2">
-            Daily Readings by Pr. Don MacLafferty
+            Daily Readings by Dr. Clinton Wahlen
           </p>
-          <p className="text-white/60 text-xs mt-4">
+          {(track === 'kids' || !track) && (
+            <p className="text-white/70 text-xs mb-2">
+              Children’s resource God Keeps His Promises by Pr. Francesco Marquina and Angie Valdez, Adventist Children’s Ministries
+            </p>
+          )}
+          <p className="text-white/55 text-xs mt-4">
             © {new Date().getFullYear()} Seventh-day Adventist Church. All rights reserved.
           </p>
-          
+
           <div className="mt-4">
-            <a 
-              href="https://tendaysofprayer.org" 
-              target="_blank" 
+            <a
+              href="https://tendaysofprayer.org"
+              target="_blank"
               rel="noopener noreferrer"
-              className="text-amber-300 hover:text-amber-200 text-sm font-semibold transition-colors"
+              className="text-gold hover:text-gold-soft text-sm font-semibold"
             >
               www.tendaysofprayer.org
             </a>
           </div>
-          
-          <p className="text-amber-300 text-xs mt-3 font-semibold">
+
+          <p className="text-gold text-xs mt-4 font-semibold">
             App adapted for Beacon of Hope SDA Church Zimbabwe
           </p>
-          <a 
-            href="https://beaconofhopesdazw.org" 
-            target="_blank" 
+          <a
+            href="https://beaconofhopesdazw.org"
+            target="_blank"
             rel="noopener noreferrer"
-            className="text-amber-300 hover:text-amber-200 text-sm transition-colors underline mt-1 inline-block"
+            className="text-gold hover:text-gold-soft text-sm underline mt-1 inline-block"
           >
             www.beaconofhopesdazw.org
           </a>

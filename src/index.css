@@ -1,49 +1,235 @@
 @import "tailwindcss";
 
-/* Custom components that can't be easily done with Tailwind */
+@font-face {
+  font-family: "Fixel";
+  src: url("/fonts/FixelVariable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fixel";
+  src: url("/fonts/FixelVariableItalic.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/fonts/OpenSans-Variable.ttf") format("truetype");
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/fonts/OpenSans-Italic-Variable.ttf") format("truetype");
+  font-weight: 300 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fixel", "Open Sans", ui-sans-serif, sans-serif;
+  --font-campaign: "Fixel", "Open Sans", ui-sans-serif, sans-serif;
+  --color-ink: #111111;
+  --color-night: #1a1224;
+  --color-purple: #4b3764;
+  --color-purple-deep: #2f2340;
+  --color-gold: #f9a31a;
+  --color-gold-soft: #ffdb01;
+  --color-ember: #f05a25;
+  --color-magenta: #c95779;
+  --color-paper: #fffdf9;
+  --color-mist: #f4efe8;
+}
+
+:root {
+  --nav-offset: 13.5rem;
+  --page-gutter: 1rem;
+}
+
+.draw-pad {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+[role="tablist"] {
+  scroll-margin-top: calc(var(--nav-offset) + 0.75rem);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  scroll-padding-top: var(--nav-offset);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-purple-deep);
+  color: #fff;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.font-campaign {
+  font-family: var(--font-campaign);
+}
+
+.hero-campaign {
+  min-height: min(68svh, 26rem);
+  background-color: #111;
+  background-image:
+    linear-gradient(180deg, rgba(17, 17, 17, 0.28) 0%, rgba(17, 17, 17, 0.08) 42%, rgba(17, 17, 17, 0.18) 100%),
+    url("/brand/hero-bg.jpg");
+  background-size: cover;
+  background-position: left bottom;
+}
+
+.kicker {
+  color: var(--color-purple);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.scripture-panel {
+  background-color: #120c1c;
+  background-image:
+    linear-gradient(180deg, rgba(18, 12, 28, 0.28), rgba(18, 12, 28, 0.55)),
+    url("/brand/nebula.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
 .notebook-lines {
-  background: #fff;
-  background-image: 
-    repeating-linear-gradient(
-      transparent,
-      transparent calc(1.53125rem - 2px),
-      #cbd5e0 calc(1.53125rem - 2px),
-      #cbd5e0 calc(1.53125rem - 1px),
-      transparent calc(1.53125rem - 1px),
-      transparent 1.53125rem
-    );
-  background-size: 100% 1.53125rem;
-  background-position: 0 0;
+  --journal-line: 1.75rem;
+  --journal-inset: 1rem;
+  --journal-rule-shift: 0.375rem;
+  background-color: #fff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--journal-line) - 1px),
+    #eadfce calc(var(--journal-line) - 1px),
+    #eadfce var(--journal-line)
+  );
+  background-size: 100% var(--journal-line);
+  background-position: 0 calc(-1 * var(--journal-rule-shift));
+  padding-top: var(--journal-line);
+}
+
+.journal-prompt,
+.journal-write {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  padding: 0 var(--journal-inset);
+  font-size: 1rem;
+  line-height: var(--journal-line);
+  background: transparent;
+}
+
+.journal-prompt {
+  height: var(--journal-line);
+  color: var(--color-purple);
+  font-style: italic;
+}
+
+.notebook-lines > label + label {
+  margin-top: var(--journal-line);
+}
+
+.journal-write {
+  resize: none;
+  overflow: hidden;
+  color: var(--color-purple-deep);
+  font-family: var(--font-serif);
+}
+
+.journal-write:focus {
+  outline: none;
+}
+
+.journal-write::placeholder {
+  color: rgb(75 55 100 / 0.45);
+  font-style: italic;
+}
+
+.reading-measure {
+  max-width: 68ch;
+}
+
+.nav-scroll {
+  mask-image: linear-gradient(90deg, #000 0%, #000 calc(100% - 1.5rem), transparent 100%);
+  scrollbar-width: none;
+}
+
+.nav-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 @media (min-width: 768px) {
+  :root {
+    --nav-offset: 13.25rem;
+    --page-gutter: 1.5rem;
+  }
+
+  .hero-campaign {
+    min-height: min(62svh, 34rem);
+    background-position: center bottom;
+  }
+
   .notebook-lines {
-    background-image: 
-      linear-gradient(to right, #ffd6d6 0px, transparent 2px),
+    --journal-line: 2rem;
+    --journal-inset: 3rem;
+    --journal-rule-shift: 0.5rem;
+    background-image:
+      linear-gradient(to right, #f0c9b0 0, #f0c9b0 2px, transparent 2px),
       repeating-linear-gradient(
-        transparent,
-        transparent calc(1.75rem - 2px),
-        #cbd5e0 calc(1.75rem - 2px),
-        #cbd5e0 calc(1.75rem - 1px),
-        transparent calc(1.75rem - 1px),
-        transparent 1.75rem
+        to bottom,
+        transparent 0,
+        transparent calc(var(--journal-line) - 1px),
+        #eadfce calc(var(--journal-line) - 1px),
+        #eadfce var(--journal-line)
       );
-    background-size: 100% 1.75rem;
-    background-position: 2.5rem 0;
+    background-size: 100% 100%, 100% var(--journal-line);
+    background-repeat: no-repeat, repeat;
+    background-position: 2.4rem 0, 0 calc(-1 * var(--journal-rule-shift));
+  }
+
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --nav-offset: 13.25rem;
+    --page-gutter: 2rem;
+  }
+
+  .nav-scroll {
+    mask-image: none;
+  }
+
+  .hero-campaign {
+    min-height: min(70svh, 40rem);
   }
 }
 
-.day-button.active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+@media (max-height: 520px) {
+  .hero-campaign {
+    min-height: 16rem;
+  }
 }
-
-.nav-button {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-}
-
-/* Custom theme colors */
-@theme {
-  --color-primary: #667eea;
-  --color-secondary: #764ba2;
-}
-
