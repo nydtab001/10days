@@ -69,7 +69,7 @@ function savedPage(key: string) {
 function initialAdultPage() {
   if (isBeforeEventStart()) return INTRO_PAGE
   const todayPage = adultPageForDate()
-  if (readTrack() && shouldOpenTodayContent(localStorage.getItem(LAST_OPEN_KEY)) && todayPage != null) {
+  if (shouldOpenTodayContent(localStorage.getItem(LAST_OPEN_KEY)) && todayPage != null) {
     return todayPage
   }
   return savedPage(PAGE_KEY) ?? todayPage ?? INTRO_PAGE
@@ -78,20 +78,16 @@ function initialAdultPage() {
 function initialKidsPage() {
   if (isBeforeEventStart()) return INTRO_PAGE
   const todayPage = kidsPageForDate()
-  if (readTrack() && shouldOpenTodayContent(localStorage.getItem(LAST_OPEN_KEY)) && todayPage != null) {
+  if (shouldOpenTodayContent(localStorage.getItem(LAST_OPEN_KEY)) && todayPage != null) {
     return todayPage
   }
   return savedPage(KIDS_PAGE_KEY) ?? todayPage ?? INTRO_PAGE
 }
 
-function readTrack(): Track | null {
-  const saved = localStorage.getItem(TRACK_KEY)
-  if (saved === 'adult' || saved === 'kids') return saved
-  return null
-}
-
 function App() {
-  const [track, setTrack] = useState<Track | null>(readTrack)
+  // The adult guide is the main path, so every opening starts there.
+  const [track, setTrack] = useState<Track>('adult')
+  const [firstVisit, setFirstVisit] = useState(() => localStorage.getItem(TRACK_KEY) == null)
   const [currentPage, setCurrentPage] = useState(initialAdultPage)
   const [kidsPage, setKidsPage] = useState(initialKidsPage)
   const [notes, setNotes] = useState<Record<number, JournalSections>>(() => {
@@ -106,7 +102,9 @@ function App() {
     const saved = localStorage.getItem(KIDS_ADVENTURE_KEY)
     return saved ? JSON.parse(saved) : {}
   })
-  const hasMounted = useRef(false)
+  const lastView = useRef<string | null>(null)
+  const pathButton = useRef<HTMLButtonElement>(null)
+  const movePathFocus = useRef(false)
 
   const activePage = track === 'kids' ? kidsPage : currentPage
 
@@ -117,7 +115,14 @@ function App() {
   }, [track])
 
   useEffect(() => {
-    if (track) localStorage.setItem(TRACK_KEY, track)
+    localStorage.setItem(TRACK_KEY, track)
+  }, [track])
+
+  useEffect(() => {
+    // The button just used disappears, so keep keyboard focus on its counterpart.
+    if (!movePathFocus.current) return
+    movePathFocus.current = false
+    pathButton.current?.focus({ preventScroll: true })
   }, [track])
 
   useEffect(() => {
@@ -129,9 +134,12 @@ function App() {
   }, [kidsPage])
 
   useEffect(() => {
-    if (!hasMounted.current) {
-      hasMounted.current = true
-      if (track && activePage !== INTRO_PAGE) {
+    const view = `${track}:${activePage}`
+    if (lastView.current === view) return
+    const isOpening = lastView.current === null
+    lastView.current = view
+    if (isOpening) {
+      if (!firstVisit && activePage !== INTRO_PAGE) {
         document.getElementById('guide-nav')?.scrollIntoView({ block: 'start' })
       }
       return
@@ -141,7 +149,7 @@ function App() {
       return
     }
     document.getElementById('guide-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }, [activePage, track])
+  }, [activePage, track, firstVisit])
 
   useEffect(() => {
     const current = document.querySelector('nav[aria-label="Prayer guide pages"] [aria-current="page"]')
@@ -170,66 +178,45 @@ function App() {
   }, [kidsAdventure])
 
   useEffect(() => {
-    const openWelcomeBeforeEvent = () => {
-      if (!isBeforeEventStart()) return false
-      setCurrentPage(INTRO_PAGE)
-      setKidsPage(INTRO_PAGE)
-      localStorage.setItem(PAGE_KEY, String(INTRO_PAGE))
-      localStorage.setItem(KIDS_PAGE_KEY, String(INTRO_PAGE))
-      localStorage.setItem(LAST_OPEN_KEY, localDateKey())
-      return true
-    }
-
-    const openTodayIfNeeded = () => {
-      if (!track) return
-      if (openWelcomeBeforeEvent()) return
-      const lastOpen = localStorage.getItem(LAST_OPEN_KEY)
-      if (!shouldOpenTodayContent(lastOpen)) {
-        localStorage.setItem(LAST_OPEN_KEY, localDateKey())
-        return
-      }
-      const adultToday = adultPageForDate()
-      const kidsToday = kidsPageForDate()
+    // A new day returns to the adult guide; switching apps on the same day changes nothing.
+    const startNewDay = () => {
+      const dateKey = localDateKey()
+      if (localStorage.getItem(LAST_OPEN_KEY) === dateKey) return
+      const beforeEvent = isBeforeEventStart()
+      const adultToday = beforeEvent ? INTRO_PAGE : adultPageForDate()
+      const kidsToday = beforeEvent ? INTRO_PAGE : kidsPageForDate()
+      // Save the pages before marking the day, in case the app closes before the next render.
       if (adultToday != null) {
-        setCurrentPage(adultToday)
         localStorage.setItem(PAGE_KEY, String(adultToday))
+        setCurrentPage(adultToday)
       }
       if (kidsToday != null) {
-        setKidsPage(kidsToday)
         localStorage.setItem(KIDS_PAGE_KEY, String(kidsToday))
+        setKidsPage(kidsToday)
       }
-      localStorage.setItem(LAST_OPEN_KEY, localDateKey())
+      localStorage.setItem(LAST_OPEN_KEY, dateKey)
+      setTrack('adult')
     }
 
-    if (track) openTodayIfNeeded()
-    else openWelcomeBeforeEvent()
+    startNewDay()
 
     const onVisible = () => {
-      if (document.visibilityState !== 'visible' || isBeforeEventStart()) return
-      openTodayIfNeeded()
-    }
-    const onPageShow = () => {
-      if (track) openTodayIfNeeded()
-      else openWelcomeBeforeEvent()
+      if (document.visibilityState === 'visible') startNewDay()
     }
     document.addEventListener('visibilitychange', onVisible)
-    window.addEventListener('pageshow', onPageShow)
+    window.addEventListener('pageshow', startNewDay)
 
-    let cancelled = false
     let midnightTimer = window.setTimeout(function tick() {
-      if (cancelled) return
-      if (track) openTodayIfNeeded()
-      else openWelcomeBeforeEvent()
+      startNewDay()
       midnightTimer = window.setTimeout(tick, msUntilNextLocalMidnight())
     }, msUntilNextLocalMidnight())
 
     return () => {
-      cancelled = true
       document.removeEventListener('visibilitychange', onVisible)
-      window.removeEventListener('pageshow', onPageShow)
+      window.removeEventListener('pageshow', startNewDay)
       window.clearTimeout(midnightTimer)
     }
-  }, [track])
+  }, [])
 
   const handleNotesChange = (day: number, section: keyof JournalSections, value: string) => {
     setNotes(prev => ({
@@ -242,29 +229,16 @@ function App() {
   }
 
   const chooseTrack = (next: Track) => {
+    movePathFocus.current = next !== track
     setTrack(next)
+    setFirstVisit(false)
     if (isBeforeEventStart()) {
       setCurrentPage(INTRO_PAGE)
       setKidsPage(INTRO_PAGE)
-      localStorage.setItem(PAGE_KEY, String(INTRO_PAGE))
-      localStorage.setItem(KIDS_PAGE_KEY, String(INTRO_PAGE))
-      return
     }
-    if (!shouldOpenTodayContent(localStorage.getItem(LAST_OPEN_KEY))) return
-    const adultToday = adultPageForDate()
-    const kidsToday = kidsPageForDate()
-    if (adultToday != null) {
-      setCurrentPage(adultToday)
-      localStorage.setItem(PAGE_KEY, String(adultToday))
-    }
-    if (kidsToday != null) {
-      setKidsPage(kidsToday)
-      localStorage.setItem(KIDS_PAGE_KEY, String(kidsToday))
-    }
-    localStorage.setItem(LAST_OPEN_KEY, localDateKey())
   }
 
-  const showWelcomePrompt = !track || activePage === INTRO_PAGE
+  const showWelcomePrompt = track === 'adult' && (firstVisit || currentPage === INTRO_PAGE)
 
   const currentDayData = currentPage >= 1 && currentPage <= 10 ? prayerDays[currentPage - 1] : null
   const isDailyGuide = track === 'adult' && currentPage >= 1 && currentPage <= 10
@@ -302,36 +276,54 @@ function App() {
     <div className={`min-h-screen text-white ${track === 'kids' ? 'theme-kids' : 'bg-purple-deep'}`}>
       <div className="path-bar sticky top-0 z-30 border-b border-white/10 bg-purple-deep/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <p className="hidden text-sm font-semibold text-white/80 sm:block">Who is joining today?</p>
-          <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:min-w-[22rem]" role="group" aria-label="Choose adult or kids path">
-            <button
-              type="button"
-              aria-pressed={track === 'adult'}
-              onClick={() => chooseTrack('adult')}
-              className={`min-h-12 rounded-full px-4 text-sm font-bold ${
-                track === 'adult' ? 'bg-gold text-purple-deep' : 'border-2 border-gold text-white'
-              }`}
-            >
-              Adult guide
-            </button>
-            <button
-              type="button"
-              aria-pressed={track === 'kids'}
-              onClick={() => chooseTrack('kids')}
-              className={`min-h-12 rounded-full px-4 text-sm font-bold ${
-                track === 'kids' ? 'bg-gold text-purple-deep' : 'border-2 border-gold text-white'
-              }`}
-            >
-              Kids path
-            </button>
-          </div>
+          {track === 'kids' ? (
+            <>
+              <button
+                key="back-to-adult"
+                ref={pathButton}
+                type="button"
+                onClick={() => chooseTrack('adult')}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-white/45 px-4 text-sm font-bold text-white hover:border-white"
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M19 12H5M11 6l-6 6 6 6" />
+                </svg>
+                Back to Adult guide
+              </button>
+              <p className="kids-title font-campaign whitespace-nowrap text-[clamp(1.2rem,6vw,2rem)] leading-none">Kids path</p>
+            </>
+          ) : (
+            <>
+              <p className="hidden text-sm font-semibold text-white/80 sm:block">Who is joining today?</p>
+              <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:min-w-[22rem]" role="group" aria-label="Choose adult or kids path">
+                <button
+                  type="button"
+                  aria-pressed={true}
+                  onClick={() => chooseTrack('adult')}
+                  className="min-h-12 rounded-full bg-gold px-4 text-sm font-bold text-purple-deep"
+                >
+                  Adult guide
+                </button>
+                <button
+                  key="open-kids"
+                  ref={pathButton}
+                  type="button"
+                  aria-pressed={false}
+                  onClick={() => chooseTrack('kids')}
+                  className="min-h-12 rounded-full border-2 border-gold px-4 text-sm font-bold text-white"
+                >
+                  Kids path
+                </button>
+              </div>
+            </>
+          )}
         </div>
       </div>
 
       {showWelcomePrompt && (
-        <section className={`kids-prompt px-4 py-6 sm:px-6 md:px-8 md:py-8 ${track === 'kids' ? '' : 'bg-purple'}`} aria-labelledby="path-prompt-title">
+        <section className="bg-purple px-4 py-6 sm:px-6 md:px-8 md:py-8" aria-labelledby="path-prompt-title">
           <div className="mx-auto max-w-5xl">
-            <p className={`kids-kicker mb-2 text-sm font-semibold uppercase tracking-[0.14em] ${track === 'kids' ? '' : 'text-gold'}`}>Welcome</p>
+            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-gold">Welcome</p>
             <h1 id="path-prompt-title" className="font-campaign text-[clamp(1.85rem,6vw,3rem)] font-semibold leading-tight mb-3">
               Who is joining today?
             </h1>
@@ -342,13 +334,7 @@ function App() {
               <button
                 type="button"
                 onClick={() => chooseTrack('adult')}
-                className={`min-h-28 rounded-sm px-5 py-4 text-left ${
-                  track === 'adult'
-                    ? 'bg-gradient-to-r from-ember to-gold'
-                    : track === 'kids'
-                      ? 'border-2 border-[#f26923]'
-                      : 'border-2 border-gold'
-                }`}
+                className="min-h-28 rounded-sm bg-gradient-to-r from-ember to-gold px-5 py-4 text-left"
               >
                 <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/80">Adult guide</span>
                 <span className="mt-1 block font-campaign text-2xl text-white">All Things New</span>
@@ -357,11 +343,9 @@ function App() {
               <button
                 type="button"
                 onClick={() => chooseTrack('kids')}
-                className={`min-h-28 rounded-sm px-5 py-4 text-left ${
-                  track === 'kids' ? 'bg-[#f26923]' : 'border-2 border-gold'
-                }`}
+                className="min-h-28 rounded-sm border-2 border-gold px-5 py-4 text-left"
               >
-                <span className={`block text-xs font-bold uppercase tracking-[0.14em] ${track === 'kids' ? 'text-white/80' : 'text-gold'}`}>Kids path</span>
+                <span className="block text-xs font-bold uppercase tracking-[0.14em] text-gold">Kids path</span>
                 <span className="mt-1 block font-campaign text-2xl text-white">God Keeps His Promises</span>
                 <span className="mt-1 block text-sm text-white/90">Lesson, activity, and adventure for children.</span>
               </button>
@@ -392,14 +376,19 @@ function App() {
           )}
           {track === 'kids' ? (
             <>
-              {showWelcomePrompt ? (
-                <h2 className="kids-title font-campaign text-[clamp(1.85rem,6vw,3rem)] font-semibold leading-tight mb-2">{KIDS_EVENT.title}</h2>
+              {kidsPage === INTRO_PAGE ? (
+                <>
+                  <h1 className="kids-title font-campaign text-[clamp(2.6rem,11vw,5rem)] leading-none mb-3">Welcome, kids!</h1>
+                  <p className="font-campaign text-[clamp(1.35rem,5vw,2.25rem)] font-semibold leading-tight text-white mb-4">{KIDS_EVENT.title}</p>
+                </>
               ) : (
-                <h1 className="kids-title font-campaign text-[clamp(1.85rem,6vw,3rem)] font-semibold leading-tight mb-2">{KIDS_EVENT.title}</h1>
+                <>
+                  <h1 className="kids-title font-campaign text-[clamp(1.85rem,6vw,3rem)] leading-tight mb-2">{KIDS_EVENT.title}</h1>
+                  <p className="font-campaign text-lg md:text-2xl text-white/90 mb-4">Children’s resource</p>
+                </>
               )}
-              <p className="font-campaign text-lg md:text-2xl text-white/90 mb-4">Children’s resource</p>
-              <p className="max-w-xl text-white/85 text-sm md:text-base leading-relaxed mb-6">
-                Official children’s lessons, activities, and adventures for 10 Days of Prayer 2027.
+              <p className="max-w-xl text-white/85 text-base leading-relaxed mb-6">
+                This section is for children. Official lessons, activities, and adventures for 10 Days of Prayer 2027.
               </p>
             </>
           ) : (
@@ -416,136 +405,121 @@ function App() {
             </>
           )}
 
-          {track && (
-            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  if (track === 'kids') {
-                    if (kidsPage === INTRO_PAGE) {
-                      setKidsPage(kidsContinuePage === INTRO_PAGE ? 1 : kidsContinuePage)
-                      return
-                    }
-                    document.getElementById('guide-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                    return
-                  }
-                  if (currentPage === INTRO_PAGE) {
-                    setCurrentPage(continuePage === INTRO_PAGE ? 1 : continuePage)
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                if (track === 'kids') {
+                  if (kidsPage === INTRO_PAGE) {
+                    setKidsPage(kidsContinuePage === INTRO_PAGE ? 1 : kidsContinuePage)
                     return
                   }
                   document.getElementById('guide-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-                }}
-                className={`min-h-11 rounded-full px-6 py-3 text-sm font-bold uppercase tracking-[0.12em] text-white ${
-                  track === 'kids' ? 'bg-[#f26923]' : 'bg-gradient-to-r from-ember to-gold'
-                }`}
-              >
-                {track === 'kids' ? kidsContinueLabel : continueLabel}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  if (track === 'kids') setKidsPage(INTRO_PAGE)
-                  else setCurrentPage(INTRO_PAGE)
-                }}
-                className={`min-h-11 rounded-full border-2 px-6 py-3 text-sm font-bold uppercase tracking-[0.12em] text-white ${
-                  track === 'kids' ? 'border-[#f26923]' : 'border-gold'
-                }`}
-              >
-                Read the welcome
-              </button>
-            </div>
-          )}
+                  return
+                }
+                if (currentPage === INTRO_PAGE) {
+                  setCurrentPage(continuePage === INTRO_PAGE ? 1 : continuePage)
+                  return
+                }
+                document.getElementById('guide-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }}
+              className={`min-h-11 rounded-full px-6 py-3 text-sm font-bold uppercase tracking-[0.12em] text-white ${
+                track === 'kids' ? 'bg-[#f26923]' : 'bg-gradient-to-r from-ember to-gold'
+              }`}
+            >
+              {track === 'kids' ? kidsContinueLabel : continueLabel}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (track === 'kids') setKidsPage(INTRO_PAGE)
+                else setCurrentPage(INTRO_PAGE)
+              }}
+              className={`min-h-11 rounded-full border-2 px-6 py-3 text-sm font-bold uppercase tracking-[0.12em] text-white ${
+                track === 'kids' ? 'border-[#f26923]' : 'border-gold'
+              }`}
+            >
+              Read the welcome
+            </button>
+          </div>
         </div>
       </section>
 
-      {track && (
-        <div id="guide-nav" className="guide-nav sticky top-[var(--path-bar)] z-20 bg-purple/95 backdrop-blur border-b border-white/10 scroll-mt-0">
-          <div className="max-w-6xl mx-auto px-4 py-3">
-            <div className="flex items-center justify-between gap-3 mb-3">
-              <button
-                type="button"
-                onClick={() => track === 'kids' ? setKidsPage(previousKidsPage) : setCurrentPage(previousPage)}
-                disabled={track === 'kids' ? kidsPage === INTRO_PAGE : currentPage === INTRO_PAGE}
-                className={`kids-prev min-h-11 rounded-full border px-4 py-2 text-sm font-semibold text-white disabled:opacity-40 ${
-                  track === 'kids' ? 'border-[#f26923]' : 'border-gold'
-                }`}
-              >
-                Previous
-              </button>
-              <div className="min-w-0 text-center">
-                <p className="text-sm font-semibold truncate">{track === 'kids' ? kidsPageLabel(kidsPage) : pageLabel(currentPage)}</p>
-                {track === 'adult' && isDailyGuide && currentDayData && (
-                  <p className="text-xs text-white/70 truncate hidden sm:block">{currentDayData.title}</p>
-                )}
-                {track === 'kids' && currentKidsDay && (
-                  <p className="text-xs text-white/70 truncate hidden sm:block">{currentKidsDay.lessonTitle}</p>
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={() => track === 'kids' ? setKidsPage(nextKidsPage) : setCurrentPage(nextPage)}
-                disabled={track === 'kids' ? kidsPage === 10 : currentPage === WORLD_PRAYERS_PAGE}
-                className={`kids-next min-h-11 rounded-full px-4 py-2 text-sm font-bold disabled:opacity-40 ${
-                  track === 'kids' ? 'bg-[#f26923] text-white' : 'bg-gold text-purple-deep'
-                }`}
-              >
-                Next
-              </button>
-            </div>
-            <div className="h-1.5 rounded-full bg-white/15 overflow-hidden mb-3" aria-hidden="true">
-              <div className={`kids-progress h-full transition-all duration-300 ${track === 'kids' ? 'bg-[#f26923]' : 'bg-gold'}`} style={{ width: `${progress}%` }} />
-            </div>
-            <nav className="nav-scroll flex flex-nowrap lg:flex-wrap gap-2 overflow-x-auto lg:overflow-visible pb-1" aria-label="Prayer guide pages">
-              {track === 'kids' ? (
-                <>
-                  <NavChip active={kidsPage === INTRO_PAGE} onClick={() => setKidsPage(INTRO_PAGE)} label="Welcome" />
-                  {kidsDays.map((day) => (
-                    <NavChip
-                      key={day.day}
-                      active={kidsPage === day.day}
-                      today={todayKidsPage === day.day}
-                      onClick={() => setKidsPage(day.day)}
-                      label={String(day.day)}
-                      title={`Day ${day.day}: ${day.lessonTitle}`}
-                    />
-                  ))}
-                </>
-              ) : (
-                <>
-                  <NavChip active={currentPage === INTRO_PAGE} onClick={() => setCurrentPage(INTRO_PAGE)} label="Welcome" />
-                  {prayerDays.map((day) => (
-                    <NavChip
-                      key={day.day}
-                      active={currentPage === day.day}
-                      today={todayAdultPage === day.day}
-                      onClick={() => setCurrentPage(day.day)}
-                      label={String(day.day)}
-                      title={`Day ${day.day}: ${day.title}`}
-                    />
-                  ))}
-                  <NavChip active={currentPage === SABBATH_PAGE} today={todayAdultPage === SABBATH_PAGE} onClick={() => setCurrentPage(SABBATH_PAGE)} label="Sabbath" />
-                  <NavChip active={currentPage === WORLD_PRAYERS_PAGE} onClick={() => setCurrentPage(WORLD_PRAYERS_PAGE)} label="Prayers" />
-                </>
+      <div id="guide-nav" className="guide-nav sticky top-[var(--path-bar)] z-20 bg-purple/95 backdrop-blur border-b border-white/10 scroll-mt-0">
+        <div className="max-w-6xl mx-auto px-4 py-3">
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <button
+              type="button"
+              onClick={() => track === 'kids' ? setKidsPage(previousKidsPage) : setCurrentPage(previousPage)}
+              disabled={track === 'kids' ? kidsPage === INTRO_PAGE : currentPage === INTRO_PAGE}
+              className={`kids-prev min-h-11 rounded-full border px-4 py-2 text-sm font-semibold text-white disabled:opacity-40 ${
+                track === 'kids' ? 'border-[#f26923]' : 'border-gold'
+              }`}
+            >
+              Previous
+            </button>
+            <div className="min-w-0 text-center">
+              <p className={`truncate font-semibold ${track === 'kids' ? 'font-campaign text-[clamp(0.95rem,4.6vw,1.25rem)] leading-6' : 'text-sm'}`}>
+                {track === 'kids' ? kidsPageLabel(kidsPage) : pageLabel(currentPage)}
+              </p>
+              {track === 'adult' && isDailyGuide && currentDayData && (
+                <p className="text-xs text-white/70 truncate hidden sm:block">{currentDayData.title}</p>
               )}
-            </nav>
+              {track === 'kids' && currentKidsDay && (
+                <p className="text-xs text-white/70 truncate hidden sm:block">{currentKidsDay.lessonTitle}</p>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => track === 'kids' ? setKidsPage(nextKidsPage) : setCurrentPage(nextPage)}
+              disabled={track === 'kids' ? kidsPage === 10 : currentPage === WORLD_PRAYERS_PAGE}
+              className={`kids-next min-h-11 rounded-full px-4 py-2 text-sm font-bold disabled:opacity-40 ${
+                track === 'kids' ? 'bg-[#f26923] text-white' : 'bg-gold text-purple-deep'
+              }`}
+            >
+              Next
+            </button>
           </div>
+          <div className="h-1.5 rounded-full bg-white/15 overflow-hidden mb-3" aria-hidden="true">
+            <div className={`kids-progress h-full transition-all duration-300 ${track === 'kids' ? 'bg-[#f26923]' : 'bg-gold'}`} style={{ width: `${progress}%` }} />
+          </div>
+          <nav className="nav-scroll flex flex-nowrap lg:flex-wrap gap-2 overflow-x-auto lg:overflow-visible pb-1" aria-label="Prayer guide pages">
+            {track === 'kids' ? (
+              <>
+                <NavChip active={kidsPage === INTRO_PAGE} onClick={() => setKidsPage(INTRO_PAGE)} label="Welcome" />
+                {kidsDays.map((day) => (
+                  <NavChip
+                    key={day.day}
+                    active={kidsPage === day.day}
+                    today={todayKidsPage === day.day}
+                    onClick={() => setKidsPage(day.day)}
+                    label={String(day.day)}
+                    title={`Day ${day.day}: ${day.lessonTitle}`}
+                  />
+                ))}
+              </>
+            ) : (
+              <>
+                <NavChip active={currentPage === INTRO_PAGE} onClick={() => setCurrentPage(INTRO_PAGE)} label="Welcome" />
+                {prayerDays.map((day) => (
+                  <NavChip
+                    key={day.day}
+                    active={currentPage === day.day}
+                    today={todayAdultPage === day.day}
+                    onClick={() => setCurrentPage(day.day)}
+                    label={String(day.day)}
+                    title={`Day ${day.day}: ${day.title}`}
+                  />
+                ))}
+                <NavChip active={currentPage === SABBATH_PAGE} today={todayAdultPage === SABBATH_PAGE} onClick={() => setCurrentPage(SABBATH_PAGE)} label="Sabbath" />
+                <NavChip active={currentPage === WORLD_PRAYERS_PAGE} onClick={() => setCurrentPage(WORLD_PRAYERS_PAGE)} label="Prayers" />
+              </>
+            )}
+          </nav>
         </div>
-      )}
+      </div>
 
       <main className={`mx-auto px-4 py-6 sm:px-6 md:py-8 pb-16 ${isDailyGuide || isKidsDay ? 'max-w-6xl' : 'max-w-3xl lg:max-w-4xl'}`}>
-        {!track && (
-          <article className="bg-paper text-purple rounded-sm shadow-[0_12px_40px_rgba(0,0,0,0.28)] overflow-hidden">
-            <div className="h-2 bg-gradient-to-r from-gold via-ember to-magenta" />
-            <div className="px-4 py-6 sm:px-6 sm:py-8 md:px-10">
-              <p className="kicker mb-2">Welcome</p>
-              <h2 className="font-campaign text-[clamp(1.6rem,4vw,2rem)] text-purple mb-4">Two paths, one app</h2>
-              <p className="text-purple-deep leading-7">
-                Churches can keep using the official English adult guide. Families and children’s ministries can open the kids path, which uses the official 2027 children’s resource.
-              </p>
-            </div>
-          </article>
-        )}
-
         {track === 'adult' && (
           <div className={isDailyGuide ? 'grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(20rem,0.9fr)] lg:items-start' : ''}>
             <article className="bg-paper text-purple rounded-sm shadow-[0_12px_40px_rgba(0,0,0,0.28)] overflow-hidden">
@@ -763,9 +737,10 @@ function App() {
         {track === 'kids' && kidsPage === INTRO_PAGE && (
           <article className="kids-card overflow-hidden">
             <div className="px-4 py-6 sm:px-6 sm:py-8 md:px-10">
+              <p className="kids-pill mb-4">Kids welcome</p>
               <h2 className="kids-title font-campaign text-[clamp(2rem,6vw,3rem)] uppercase tracking-[0.04em] mb-6">Introduction</h2>
-              <p className="mb-6 rounded-sm bg-[#efe4d8] px-4 py-3 text-[#241c18] leading-7">
-                Adults can use the Adult guide, <span className="font-semibold">All Things New</span>. Choose Adult guide at the top of the page.
+              <p className="mb-6 rounded-sm kids-panel px-4 py-3 text-[#241c18] leading-7">
+                Adults can use the Adult guide, <span className="font-semibold">All Things New</span>. Tap Back to Adult guide at the top of the page.
               </p>
               <div className="reading-measure">
                 {kidsIntroduction.paragraphs.map((para) => (
@@ -790,7 +765,7 @@ function App() {
                       key={day.day}
                       type="button"
                       onClick={() => setKidsPage(day.day)}
-                      className="flex items-center gap-3 text-left rounded-sm border border-[#f26923]/20 bg-[#efe4d8] px-4 py-3 hover:border-[#f26923]"
+                      className="flex items-center gap-3 text-left rounded-sm border border-[#f26923]/20 kids-panel px-4 py-3 hover:border-[#f26923]"
                     >
                       <span className="text-[#f26923] font-bold text-xs tracking-[0.14em] uppercase w-14">Day {day.day}</span>
                       <span className="font-semibold text-[#1c1410]">{day.lessonTitle}</span>

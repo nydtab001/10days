@@ -56,6 +56,7 @@
   --color-paper: #fffdf9;
   --color-mist: #f4efe8;
   --color-kids-orange: #f26923;
+  --color-kids-heading: #c43c06;
   --color-kids-ink: #1c1410;
   --color-kids-cream: #f6f1ea;
   --color-kids-brown: #1a100c;
@@ -65,6 +66,15 @@
   --path-bar: calc(4.75rem + env(safe-area-inset-top));
   --nav-offset: calc(var(--path-bar) + 9.25rem);
   --page-gutter: 1rem;
+}
+
+/* Tailwind 4 leaves buttons with the default arrow. */
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 .path-bar {
@@ -129,13 +139,20 @@ html.theme-kids body {
 }
 
 .theme-kids {
-  background-color: var(--color-kids-brown);
-  background-image:
-    linear-gradient(180deg, rgba(11, 8, 7, 0.55), rgba(11, 8, 7, 0.78)),
-    url("/kids/temple.jpg");
-  background-size: cover;
-  background-position: center top;
   color: #fff;
+}
+
+div.theme-kids {
+  isolation: isolate;
+}
+
+/* Fixed layer keeps the temple sharp at screen size instead of stretching over the whole page. */
+div.theme-kids::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-kids-brown) url("/kids/temple-bright.jpg") center 40% / cover no-repeat;
 }
 
 .theme-kids .path-bar,
@@ -144,29 +161,16 @@ html.theme-kids body {
   border-color: rgb(242 105 35 / 0.28);
 }
 
-.theme-kids .path-bar button[aria-pressed="true"] {
-  background: var(--color-kids-orange);
-  color: #fff;
-  border-color: var(--color-kids-orange);
+.theme-kids .path-bar {
+  min-height: calc(var(--path-bar) + 1px);
 }
 
-.theme-kids .path-bar button[aria-pressed="false"] {
-  border-color: var(--color-kids-orange);
-  color: #fff;
-}
-
-.theme-kids .kids-prompt,
 .theme-kids .kids-banner {
-  background: rgb(26 16 12 / 0.72);
-}
-
-.theme-kids .kids-kicker,
-.theme-kids .kicker {
-  color: var(--color-kids-orange);
+  background: rgb(18 12 10 / 0.94); /* same as .guide-nav */
 }
 
 .theme-kids .kids-card {
-  background: rgb(246 241 234 / 0.94);
+  background: rgb(255 250 243 / 0.8);
   color: var(--color-kids-ink);
   border-radius: 0.35rem;
   box-shadow: 0 16px 40px rgb(0 0 0 / 0.35);
@@ -209,6 +213,16 @@ html.theme-kids body {
 
 .theme-kids .kids-title {
   color: var(--color-kids-orange);
+  font-weight: 700;
+}
+
+/* Slightly deeper orange so headings stay readable on the see-through cards. */
+.theme-kids .kids-card .kids-title {
+  color: var(--color-kids-heading);
+}
+
+.theme-kids .kids-reflect .kids-title {
+  font-size: 1.25rem;
 }
 
 .kids-reflect {
@@ -222,6 +236,10 @@ html.theme-kids body {
   width: 2.75rem;
   height: 2.75rem;
   object-fit: contain;
+}
+
+.theme-kids .kids-panel {
+  background: rgb(255 253 249 / 0.5);
 }
 
 .theme-kids .kids-body {
@@ -258,22 +276,30 @@ html.theme-kids body {
 }
 
 .theme-kids .notebook-lines {
-  background-color: #fffdf9;
+  background-color: rgb(255 253 249 / 0.5);
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
     transparent calc(var(--journal-line) - 1px),
-    #e4d3c4 calc(var(--journal-line) - 1px),
-    #e4d3c4 var(--journal-line)
+    #cdb29c calc(var(--journal-line) - 1px),
+    #cdb29c var(--journal-line)
   );
 }
 
 .theme-kids .journal-prompt {
-  color: var(--color-kids-orange);
+  color: var(--color-kids-heading);
+  font-family: var(--font-kids);
+  font-style: normal;
+  font-weight: 700;
 }
 
 .theme-kids .journal-write {
   color: var(--color-kids-ink);
+}
+
+.theme-kids .journal-write::placeholder {
+  color: rgb(28 20 16 / 0.68);
+  opacity: 1;
 }
 
 .theme-kids .scroll-top,
@@ -390,8 +416,8 @@ html.theme-kids body {
         to bottom,
         transparent 0,
         transparent calc(var(--journal-line) - 1px),
-        #e4d3c4 calc(var(--journal-line) - 1px),
-        #e4d3c4 var(--journal-line)
+        #cdb29c calc(var(--journal-line) - 1px),
+        #cdb29c var(--journal-line)
       );
     background-size: 100% 100%, 100% var(--journal-line);
     background-repeat: no-repeat, repeat;
@@ -429,6 +455,13 @@ html.theme-kids body {
 
   .hero-campaign {
     min-height: min(70svh, 40rem);
+  }
+
+  /* Title and faces fit the first screen; only the lower part of the artwork is trimmed. */
+  .hero-kids img {
+    height: max(calc(100svh - var(--path-bar)), 64vw);
+    object-fit: cover;
+    object-position: center 4%;
   }
 }
 

@@ -1,4 +1,4 @@
-export function Footer({ track }: { track?: 'adult' | 'kids' | null }) {
+export function Footer({ track }: { track: 'adult' | 'kids' }) {
   const kids = track === 'kids'
 
   return (
@@ -35,11 +35,6 @@ export function Footer({ track }: { track?: 'adult' | 'kids' | null }) {
               <p className="text-white/70 text-xs mb-2">
                 Daily Readings by Dr. Clinton Wahlen
               </p>
-              {!track && (
-                <p className="text-white/70 text-xs mb-2">
-                  Children’s resource God Keeps His Promises by Pr. Francesco Marquina and Angie Valdez, Adventist Children’s Ministries
-                </p>
-              )}
             </>
           )}
           <p className="text-white/55 text-xs mt-4">

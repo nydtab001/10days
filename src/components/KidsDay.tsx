@@ -52,7 +52,7 @@ export function KidsDay({
                 aria-selected={section === item.id}
                 onClick={() => setSection(item.id)}
                 className={`min-h-11 rounded-full px-4 text-sm font-semibold ${
-                  section === item.id ? 'bg-[#f26923] text-white' : 'bg-[#efe4d8] text-[#1c1410]'
+                  section === item.id ? 'bg-[#f26923] text-white' : 'kids-panel text-[#1c1410]'
                 }`}
               >
                 {item.label}
@@ -62,7 +62,7 @@ export function KidsDay({
 
           {section === 'lesson' && (
             <>
-              <blockquote className="mb-8 border-l-4 border-[#f26923] bg-[#efe4d8] px-4 py-4">
+              <blockquote className="mb-8 border-l-4 border-[#f26923] kids-panel px-4 py-4">
                 <p className="text-[1.05rem] leading-8 text-[#1c1410]">{day.scripture}</p>
               </blockquote>
               <div className="reading-measure">

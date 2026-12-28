@@ -93,7 +93,7 @@ export function KidsAdventure({
               type="button"
               onClick={() => onChange({ ...state, choice: option })}
               className={`min-h-12 rounded-sm border px-4 py-3 text-left ${
-                state.choice === option ? 'border-[#f26923] bg-[#efe4d8] font-semibold text-[#1c1410]' : 'border-[#f26923]/20 bg-white text-[#241c18]'
+                state.choice === option ? 'border-[#f26923] kids-panel font-semibold text-[#1c1410]' : 'border-[#f26923]/20 bg-white text-[#241c18]'
               }`}
             >
               {option}
@@ -130,7 +130,7 @@ export function KidsAdventure({
                   onClick={() => chooseMatch(right)}
                   disabled={!selectedLeft}
                   className={`min-h-12 rounded-full px-4 py-2 text-left font-semibold ${
-                    usedRights.has(right) ? 'bg-[#1c1410] text-white' : 'bg-[#efe4d8] text-[#1c1410]'
+                    usedRights.has(right) ? 'bg-[#1c1410] text-white' : 'kids-panel text-[#1c1410]'
                   } disabled:opacity-70`}
                 >
                   {right}
