@@ -135,7 +135,7 @@ export function installGuide(): InstallGuide {
       steps: [
         'Look for the install icon at the right end of the address bar, or open the browser menu.',
         'Choose Install.',
-        'If you can’t see it, the app may already be installed. Look for 10 Days Prayer among your apps.',
+        'If you can’t see it, the app may already be installed. Look for 10 Days of Prayer among your apps.',
       ],
     }
   }

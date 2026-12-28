@@ -11,7 +11,7 @@ export default defineConfig({
       includeManifestIcons: false, // globPatterns below already covers them
       manifest: {
         name: '10 Days of Prayer 2027 - All Things New',
-        short_name: '10 Days Prayer',
+        short_name: '10 Days of Prayer',
         description: 'All Things New: Hope Starts Here. Adult guide and kids path, January 6-16, 2027.',
         theme_color: '#4b3764',
         // Same purple as the maskable icons, so Android's opening screen shows only the white logo.
